@@ -260,3 +260,325 @@ document.getElementById('message').textContent='No se pudo copiar. Conserva el t
 </script>
 </body>
 </html>
+
+<style>
+:root{
+--vx-red:#ff244d;
+--vx-bg:#090b10;
+--vx-metal:#242936;
+}
+#vx-support,#vx-notice,#vx-drawer{
+font-family:Arial,sans-serif;
+box-sizing:border-box;
+color:#fff;
+}
+#vx-support{
+position:relative;
+overflow:hidden;
+padding:90px 7%;
+text-align:center;
+background:radial-gradient(ellipse at top,#42101f,transparent 65%),#090b10;
+border-top:1px solid #ffffff15;
+}
+#vx-support h2,#vx-drawer h2{
+font-size:clamp(32px,6vw,54px);
+letter-spacing:-2px;
+line-height:1;
+margin:18px 0;
+color:white;
+}
+.vx-tag{
+color:var(--vx-red);
+font-size:10px;
+font-weight:800;
+letter-spacing:4px;
+}
+.vx-description{
+color:#aeb4c2;
+line-height:1.8;
+font-size:14px;
+max-width:650px;
+margin:18px auto;
+}
+.vx-btn{
+border:1px solid #ffffff25;
+border-radius:9px;
+padding:14px 20px;
+background:#1b1f29;
+color:white;
+font-weight:700;
+cursor:pointer;
+transition:.25s;
+}
+.vx-btn:hover{
+transform:translateY(-2px);
+border-color:var(--vx-red);
+}
+.vx-primary{
+background:linear-gradient(135deg,#ff244d,#a9002b);
+box-shadow:0 5px 25px #ff244d35;
+}
+.vx-primary:hover{
+box-shadow:0 5px 35px #ff244d75;
+}
+#vx-notice{
+position:fixed;
+bottom:24px;
+right:20px;
+width:min(380px,calc(100% - 40px));
+z-index:99990;
+padding:24px;
+background:linear-gradient(135deg,#23202a,#0e1118);
+border:1px solid #ff244d55;
+border-radius:17px;
+box-shadow:0 20px 70px #000b;
+animation:vx-enter .6s cubic-bezier(.2,.8,.2,1);
+}
+#vx-notice[hidden]{display:none}
+#vx-notice h3{
+font-size:21px;
+margin:15px 0 8px;
+}
+.vx-actions{
+display:flex;
+gap:10px;
+margin-top:20px;
+}
+.vx-actions button{flex:1}
+@keyframes vx-enter{
+from{opacity:0;transform:translateY(40px) scale(.95)}
+to{opacity:1;transform:translateY(0) scale(1)}
+}
+#vx-overlay{
+position:fixed;
+inset:0;
+background:#000a;
+backdrop-filter:blur(7px);
+z-index:99991;
+opacity:0;
+visibility:hidden;
+transition:.35s;
+}
+#vx-overlay.active{
+opacity:1;
+visibility:visible;
+}
+#vx-drawer{
+position:fixed;
+right:0;
+top:0;
+height:100dvh;
+width:min(440px,100%);
+padding:35px;
+overflow:auto;
+z-index:99992;
+background:radial-gradient(ellipse at top right,#42101f,transparent 50%),#10131b;
+border-left:1px solid #ff244d55;
+box-shadow:-20px 0 80px #0008;
+transform:translateX(105%);
+visibility:hidden;
+transition:.45s cubic-bezier(.2,.8,.2,1);
+}
+#vx-drawer.active{
+transform:translateX(0);
+visibility:visible;
+}
+.vx-close{
+float:right;
+border:1px solid #ffffff20;
+background:#ffffff08;
+color:white;
+border-radius:8px;
+width:40px;
+height:40px;
+cursor:pointer;
+}
+.vx-heart{
+font-size:65px;
+color:var(--vx-red);
+text-shadow:0 0 35px #ff244d77;
+animation:vx-pulse 3s infinite;
+}
+@keyframes vx-pulse{
+50%{transform:scale(1.08)}
+}
+.vx-line{
+height:1px;
+margin:30px 0;
+background:linear-gradient(90deg,var(--vx-red),transparent);
+}
+.vx-panel{
+padding:22px;
+margin:15px 0;
+border:1px solid #ffffff12;
+border-radius:13px;
+background:#ffffff04;
+}
+.vx-panel h3{margin:0 0 10px}
+.vx-panel button{width:100%}
+#vx-ad{
+max-width:1000px;
+margin:45px auto;
+padding:20px;
+text-align:center;
+color:#888e9c;
+border:1px solid #ffffff12;
+border-radius:12px;
+}
+#vx-ad small{
+font-size:10px;
+letter-spacing:3px;
+}
+.vx-particle{
+position:absolute;
+pointer-events:none;
+width:3px;
+height:3px;
+border-radius:50%;
+background:#ff244d;
+box-shadow:0 0 10px #ff244d;
+animation:vx-float 7s linear infinite;
+}
+@keyframes vx-float{
+0%{transform:translateY(70px);opacity:0}
+30%{opacity:.8}
+100%{transform:translateY(-200px);opacity:0}
+}
+@media(prefers-reduced-motion:reduce){
+#vx-support *,#vx-drawer *,#vx-notice{
+animation:none!important;
+transition:none!important;
+}
+}
+</style>
+
+<section id="vx-support">
+<div class="vx-heart">♡</div>
+<div class="vx-tag">VELTRON COMMUNITY</div>
+<h2>EL FUTURO LO<br>CREAMOS JUNTOS.</h2>
+<p class="vx-description">
+Cada jugador forma parte de nuestra historia.
+Descubre cómo apoyar gratuitamente el desarrollo
+de LIMITLESS RACING y nuestros futuros proyectos.
+</p>
+<button class="vx-btn vx-primary" id="vx-open">
+♡ Apoya al creador
+</button>
+</section>
+
+<aside id="vx-ad">
+<small>PUBLICIDAD</small>
+<!-- INSERTAR BLOQUE GOOGLE ADSENSE AQUI -->
+</aside>
+
+<div id="vx-notice" hidden>
+<div class="vx-tag">MENSAJE DEL ESTUDIO</div>
+<h3>¿Quieres apoyar al creador?</h3>
+<p class="vx-description">
+Forma parte del futuro de VELTRON STUDIOS.
+</p>
+<div class="vx-actions">
+<button class="vx-btn" id="vx-no">No, gracias</button>
+<button class="vx-btn vx-primary" id="vx-yes">Sí, quiero</button>
+</div>
+</div>
+
+<div id="vx-overlay"></div>
+
+<aside id="vx-drawer" role="dialog"
+aria-label="Apoya al creador" aria-hidden="true" inert>
+<button class="vx-close" id="vx-close" aria-label="Cerrar">✕</button>
+<div class="vx-heart">♡</div>
+<div class="vx-tag">VELTRON STUDIOS</div>
+<h2>APOYA AL<br>CREADOR.</h2>
+<p class="vx-description">
+No necesitas gastar dinero para formar parte
+de nuestra comunidad.
+</p>
+<div class="vx-line"></div>
+<div class="vx-panel">
+<h3>Comparte nuestro proyecto</h3>
+<p class="vx-description">
+Invita a tus amigos a descubrir LIMITLESS RACING.
+</p>
+<button class="vx-btn vx-primary" id="vx-share">
+Compartir VELTRON
+</button>
+</div>
+<div class="vx-panel">
+<h3>Gracias por estar aquí</h3>
+<p class="vx-description">
+Tu interés nos motiva a seguir desarrollando
+nuevas experiencias.
+</p>
+</div>
+<div class="vx-line"></div>
+<div class="vx-tag">BEYOND THE LIMIT</div>
+</aside>
+
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const drawer=$("vx-drawer"),overlay=$("vx-overlay");
+let previousFocus;
+function dismiss(){
+$("vx-notice").hidden=true;
+try{sessionStorage.setItem("vxAnswered","1")}catch(e){}
+}
+function open(){
+previousFocus=document.activeElement;
+dismiss();
+drawer.inert=false;
+drawer.setAttribute("aria-hidden","false");
+drawer.classList.add("active");
+overlay.classList.add("active");
+$("vx-close").focus();
+}
+function close(){
+drawer.classList.remove("active");
+overlay.classList.remove("active");
+drawer.inert=true;
+drawer.setAttribute("aria-hidden","true");
+if(previousFocus&&!previousFocus.closest("[hidden]"))
+previousFocus.focus();
+else $("vx-open").focus();
+}
+$("vx-open").onclick=open;
+$("vx-yes").onclick=open;
+$("vx-no").onclick=dismiss;
+$("vx-close").onclick=close;
+overlay.onclick=close;
+document.addEventListener("keydown",e=>{
+if(e.key==="Escape"&&drawer.classList.contains("active"))close();
+});
+let answered=false;
+try{answered=sessionStorage.getItem("vxAnswered")==="1"}catch(e){}
+if(!answered)setTimeout(()=>{
+let seen=false;
+try{seen=sessionStorage.getItem("vxAnswered")==="1"}catch(e){}
+if(!seen&&!drawer.classList.contains("active"))$("vx-notice").hidden=false;
+},18000);
+$("vx-share").onclick=async()=>{
+const url=location.origin;
+try{
+if(navigator.share)await navigator.share({title:"VELTRON STUDIOS",url});
+else{await navigator.clipboard.writeText(url);$("vx-share").textContent="Enlace copiado";}
+}catch(e){}
+};
+const nav=document.querySelector("nav");
+if(nav){
+const a=document.createElement("a");
+a.href="#vx-support";
+a.textContent="Apoya al creador";
+nav.appendChild(a);
+}
+for(let i=0;i<20;i++){
+const p=document.createElement("span");
+p.className="vx-particle";
+p.style.left=Math.random()*100+"%";
+p.style.top=Math.random()*100+"%";
+p.style.animationDelay=Math.random()*7+"s";
+$("vx-support").appendChild(p);
+}
+})();
+</script>
