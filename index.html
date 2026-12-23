@@ -1,1 +1,276 @@
 
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080a0e">
+<meta name="description" content="VELTRON STUDIOS. Desarrollo independiente de videojuegos, simulación y competición.">
+<title>VELTRON STUDIOS — Beyond the Limit</title>
+<style>
+:root{--bg:#080a0e;--panel:#12161e;--red:#ff304d;--muted:#9ca6b5;--line:#252c37}
+*{box-sizing:border-box;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:#f5f7fa;font-family:Arial,sans-serif}
+::selection{background:var(--red);color:white}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit}
+button,a{ -webkit-tap-highlight-color:transparent}
+header{position:sticky;top:0;z-index:100;background:#080a0eee;backdrop-filter:blur(18px);border-bottom:1px solid var(--line);padding:18px 6%;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.logo{font-size:25px;font-weight:1000;font-style:italic;letter-spacing:5px}
+.logo span{color:var(--red)}
+nav{display:flex;gap:22px;font-size:13px}
+nav a:hover{color:var(--red)}
+.menu{display:none}
+section{padding:85px 7%;scroll-margin-top:80px}
+.hero{min-height:85vh;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden;background:radial-gradient(ellipse at 85% 35%,#4d1020,transparent 55%),linear-gradient(135deg,#080a0e,#141924)}
+.hero:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 80px,#ffffff04 81px 82px);pointer-events:none}
+.hero>*{position:relative}
+.eyebrow{color:var(--red);font-size:11px;letter-spacing:4px;font-weight:bold;text-transform:uppercase}
+h1{font-size:clamp(58px,12vw,150px);line-height:.88;letter-spacing:-.065em;font-style:italic;margin:30px 0}
+h1 span{color:transparent;-webkit-text-stroke:1px #b3bdcb}
+h2{font-size:clamp(32px,5vw,62px);letter-spacing:-2px;margin:15px 0}
+h3{font-size:21px}
+p{color:var(--muted);line-height:1.8;max-width:850px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:16px 24px;background:var(--red);border:0;color:white;font-weight:bold;border-radius:5px;cursor:pointer;transition:.25s}
+.btn:hover{filter:brightness(1.2);transform:translateY(-2px)}
+.btn.alt{background:transparent;border:1px solid #626b78}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:32px}
+.card{padding:28px;background:linear-gradient(145deg,#181e28,#10131a);border:1px solid var(--line);border-radius:12px;transition:.3s}
+.card:hover{border-color:#ff304d80;transform:translateY(-4px)}
+.num{font-size:40px;font-weight:900;color:var(--red)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line);background:#0d1016;padding:25px 7%;gap:20px}
+.stat strong{font-size:clamp(25px,4vw,45px);display:block}
+.stat small{color:var(--muted)}
+.status{display:inline-flex;align-items:center;gap:9px;color:#f0bf65;border:1px solid #73592d;padding:9px 14px;border-radius:30px;font-size:12px}
+.dot{width:7px;height:7px;background:#f0bf65;border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.3}}
+.dark{background:#0d1118}
+.feature{border-left:3px solid var(--red);padding-left:20px;margin:25px 0}
+.feature h3{margin-bottom:5px}
+.feature p{margin-top:0}
+.car{position:relative;overflow:hidden;min-height:250px}
+.car:after{content:attr(data-mark);position:absolute;right:0;bottom:-20px;font-size:100px;font-weight:900;color:#ffffff06;pointer-events:none}
+.price{font-size:24px;font-weight:bold}
+.label{color:var(--red);font-size:11px;letter-spacing:2px}
+.roadmap{border-left:1px solid #434b58;margin:35px 0 0 10px;padding-left:30px}
+.step{position:relative;padding-bottom:25px}
+.step:before{content:"";position:absolute;left:-36px;top:7px;width:11px;height:11px;background:var(--red);border-radius:50%;box-shadow:0 0 15px #ff304d77}
+.step h3{margin:0}
+input,textarea,select{width:100%;background:#090c12;border:1px solid #343d4c;color:white;border-radius:7px;padding:14px;margin:8px 0 18px;outline:none}
+input:focus,textarea:focus,select:focus{border-color:var(--red)}
+textarea{min-height:140px;resize:vertical}
+label{font-size:13px;color:#c6cdd7}
+.notice{background:#292217;border:1px solid #65512d;padding:16px;border-radius:8px;color:#e6c58a;font-size:13px;line-height:1.6}
+.idea{padding:20px;border:1px solid var(--line);border-radius:9px;margin:12px 0;background:#10151d}
+.idea h3{margin:10px 0}
+.idea p{overflow-wrap:anywhere}
+.idea small{color:var(--muted)}
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.toolbar>*{flex:1}
+details{border-bottom:1px solid var(--line);padding:20px 0}
+summary{cursor:pointer;font-weight:bold}
+footer{padding:45px 7%;border-top:1px solid var(--line);background:#05070a}
+footer a{color:var(--muted);font-size:13px}
+.top{position:fixed;bottom:20px;right:20px;background:#202631;color:white;border:1px solid #444;border-radius:50%;width:44px;height:44px;cursor:pointer;z-index:90}
+@media(max-width:700px){nav{display:none;position:absolute;top:70px;left:0;right:0;background:#10151d;padding:25px;flex-direction:column}nav.open{display:flex}.menu{display:block;background:none;color:white;border:0;font-size:26px}.stats{grid-template-columns:repeat(2,1fr)}section{padding:60px 6%}.hero{min-height:80vh}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+<a class="logo" href="#">VELTR<span>O</span>N</a>
+<button class="menu" aria-label="Abrir menú" onclick="document.querySelector('nav').classList.toggle('open')">☰</button>
+<nav>
+<a href="#games">Videojuegos</a>
+<a href="#technology">Tecnología</a>
+<a href="#roadmap">Desarrollo</a>
+<a href="#community">Comunidad</a>
+<a href="#studio">Estudio</a>
+</nav>
+</header>
+
+<section class="hero">
+<div class="eyebrow">Independent Game Development Studio</div>
+<h1>BEYOND<br><span>THE LIMIT.</span></h1>
+<p>Velocidad. Ingeniería. Competición. Una nueva visión del entretenimiento interactivo, construida alrededor de la libertad y la pasión por los videojuegos.</p>
+<div class="actions">
+<a class="btn" href="#games">DESCUBRIR PROYECTOS →</a>
+<a class="btn alt" href="#community">UNIRSE A LA COMUNIDAD</a>
+</div>
+</section>
+
+<div class="stats">
+<div class="stat"><strong>40+</strong><small>Vehículos previstos</small></div>
+<div class="stat"><strong>8</strong><small>Circuitos previstos</small></div>
+<div class="stat"><strong>120</strong><small>FPS objetivo máximo</small></div>
+<div class="stat"><strong>0</strong><small>Anuncios obligatorios previstos</small></div>
+</div>
+
+<section id="games">
+<div class="eyebrow">Proyecto principal / 01</div>
+<h2>LIMITLESS RACING</h2>
+<div class="status"><span class="dot"></span> En desarrollo conceptual</div>
+<p>Un simulador de carreras para Android que busca combinar competición profesional, vehículos originales, estrategia, personalización y simulación mecánica avanzada.</p>
+<div class="grid">
+<div class="card"><div class="num">01</div><h3>Singleplayer</h3><p>Campeonatos, contrarreloj, entrenamiento y rivales controlados por inteligencia artificial.</p></div>
+<div class="card"><div class="num">02</div><h3>Multiplayer</h3><p>Competición online, salas privadas, emparejamiento por habilidad, equipos y temporadas.</p></div>
+<div class="card"><div class="num">03</div><h3>Academia</h3><p>Tutoriales interactivos, licencias de conducción, frenadas, curvas y estrategia de carrera.</p></div>
+<div class="card"><div class="num">04</div><h3>Clasificatorias</h3><p>Divisiones competitivas, copas, récords, niveles, experiencia y clasificación de riqueza virtual.</p></div>
+<div class="card"><div class="num">05</div><h3>Ingeniería</h3><p>Taller, banco de potencia, ajustes de suspensión, relaciones de transmisión y modificaciones.</p></div>
+<div class="card"><div class="num">06</div><h3>Identidad</h3><p>Personajes, cascos, uniformes, garajes, pinturas y diseños personalizados.</p></div>
+</div>
+</section>
+
+<section class="dark" id="technology">
+<div class="eyebrow">Engineering / Simulation</div>
+<h2>Cada detalle importa.</h2>
+<div class="grid">
+<div class="card"><h3>Físicas avanzadas</h3><p>Transferencia de peso, suspensión independiente, aerodinámica, fuerzas G y comportamiento de cada rueda.</p></div>
+<div class="card"><h3>Daños dinámicos</h3><p>Deformación de carrocería, piezas desprendibles, daños mecánicos y pérdida de rendimiento.</p></div>
+<div class="card"><h3>Neumáticos</h3><p>Temperatura, presión, desgaste, pinchazos, compuestos secos y neumáticos de lluvia.</p></div>
+<div class="card"><h3>Frenos y motor</h3><p>Temperatura, refrigeración, desgaste, limitador de RPM y pérdida de eficacia por sobrecalentamiento.</p></div>
+<div class="card"><h3>Clima dinámico</h3><p>Lluvia, niebla, charcos, aquaplaning, cambios de temperatura y ciclo día y noche.</p></div>
+<div class="card"><h3>Boxes profesionales</h3><p>Mecánicos animados, cambio de neumáticos, reparaciones, limitador y estrategia de paradas.</p></div>
+<div class="card"><h3>Audio inmersivo</h3><p>Motores diferenciados, viento, transmisión, turbo, impactos y comunicaciones por radio.</p></div>
+<div class="card"><h3>Controles</h3><p>Volante táctil giratorio, flechas, inclinación del teléfono, mando Bluetooth y botones configurables.</p></div>
+<div class="card"><h3>Gráficos escalables</h3><p>Resolución dinámica, sombras, reflejos, calidad de texturas y límites de FPS configurables.</p></div>
+</div>
+</section>
+
+<section id="vehicles">
+<div class="eyebrow">Automotive Collection</div>
+<h2>Ingeniería sin límites.</h2>
+<p>Marcas ficticias, diseños originales y vehículos con características mecánicas propias.</p>
+<div class="grid">
+<div class="card car" data-mark="F"><div class="label">FRETELLO</div><h3>F90</h3><p>Superdeportivo de alto rendimiento.</p></div>
+<div class="card car" data-mark="V"><div class="label">VELTRON</div><h3>V1 Formula</h3><p>Monoplaza de competición profesional.</p></div>
+<div class="card car" data-mark="K"><div class="label">KROVANN</div><h3>X Performance</h3><p>Camioneta deportiva de altas prestaciones.</p></div>
+<div class="card car" data-mark="B"><div class="label">BREVATTI / EXCLUSIVO</div><h3>Imperium V16</h3><div class="price">4,99 USD</div><p>Precio provisional. Hiperdeportivo híbrido.</p></div>
+<div class="card car" data-mark="P"><div class="label">PAVANNI / EXCLUSIVO</div><h3>Aureon V12</h3><div class="price">3,99 USD</div><p>Precio provisional. Ingeniería artesanal.</p></div>
+<div class="card car" data-mark="X"><div class="label">XENLONG / EXCLUSIVO</div><h3>X500</h3><div class="price">6,99 USD</div><p>Precio provisional. Hiperdeportivo eléctrico.</p></div>
+</div>
+<p>No hay vehículos a la venta actualmente. Los precios son propuestas de desarrollo.</p>
+</section>
+
+<section class="dark">
+<div class="eyebrow">World Circuits</div>
+<h2>El mundo es tu circuito.</h2>
+<div class="grid">
+<div class="card"><h3>Veltron International</h3><p>Autódromo profesional · 5,8 km</p></div>
+<div class="card"><h3>Costa Esmeralda</h3><p>Entorno tropical · 7,2 km</p></div>
+<div class="card"><h3>Midnight City</h3><p>Circuito urbano nocturno · 4,6 km</p></div>
+<div class="card"><h3>Red Canyon</h3><p>Desierto · 8,4 km</p></div>
+<div class="card"><h3>Sierra Nevada</h3><p>Montañas · 12,5 km</p></div>
+<div class="card"><h3>Black Forest</h3><p>Bosque · 6,3 km</p></div>
+<div class="card"><h3>Ocean Highway</h3><p>Autopista costera · 15,2 km</p></div>
+<div class="card"><h3>Imperial Circuit</h3><p>Competición Fórmula · 5,4 km</p></div>
+</div>
+</section>
+
+<section id="roadmap">
+<div class="eyebrow">Development Roadmap</div>
+<h2>Construyendo el futuro.</h2>
+<div class="roadmap">
+<div class="step"><h3>01 — Diseño conceptual</h3><p>Definición de mecánicas, identidad, vehículos y experiencia del jugador.</p></div>
+<div class="step"><h3>02 — Prototipo 3D</h3><p>Motor gráfico, conducción, cámaras, físicas y controles.</p></div>
+<div class="step"><h3>03 — Producción</h3><p>Modelos, circuitos, animaciones, sonidos, taller y progresión.</p></div>
+<div class="step"><h3>04 — Servicios online</h3><p>Multijugador, servidores, perfiles, seguridad y clasificaciones.</p></div>
+<div class="step"><h3>05 — Pruebas</h3><p>Optimización Android, estabilidad, accesibilidad y equilibrio.</p></div>
+<div class="step"><h3>06 — Lanzamiento</h3><p>Publicación cuando el producto esté preparado.</p></div>
+</div>
+</section>
+
+<section class="dark" id="community">
+<div class="eyebrow">Veltron Community / Ideas Lab</div>
+<h2>Tu idea. Nuestro futuro.</h2>
+<p>Queremos construir videojuegos escuchando a nuestra comunidad. Propón vehículos, circuitos, mecánicas, modos de juego y mejoras.</p>
+<div class="grid">
+<div class="card">
+<h3>Enviar una propuesta</h3>
+<div class="notice">El servicio público de propuestas todavía no está conectado. Puedes preparar y copiar tu idea.</div>
+<form id="ideaForm">
+<label>Nombre público o apodo</label>
+<input id="author" maxlength="30" required placeholder="Tu apodo">
+<label>Categoría</label>
+<select id="category">
+<option>Vehículos</option><option>Circuitos</option><option>Jugabilidad</option><option>Multijugador</option><option>Gráficos</option><option>Sonido</option><option>Otros</option>
+</select>
+<label>Título de la propuesta</label>
+<input id="ideaTitle" maxlength="80" required placeholder="Nombre de tu idea">
+<label>Descripción</label>
+<textarea id="description" maxlength="1500" required placeholder="Explica tu propuesta. No incluyas datos personales."></textarea>
+<button class="btn" type="submit">COPIAR PROPUESTA</button>
+<p id="message" role="status"></p>
+</form>
+</div>
+<div class="card">
+<h3>Tablón de ideas</h3>
+<div class="toolbar"><input id="search" placeholder="Buscar ideas..." aria-label="Buscar ideas"></div>
+<p>Ejemplos de propuestas del estudio. No son publicaciones de usuarios reales.</p>
+<div id="ideas">
+<article class="idea"><small>VEHÍCULOS · EJEMPLO</small><h3>Coches clásicos</h3><p>Incorporar deportivos clásicos con restauración y modificaciones.</p></article>
+<article class="idea"><small>CIRCUITOS · EJEMPLO</small><h3>Carreras de resistencia</h3><p>Competiciones largas con cambios de clima y estrategia de boxes.</p></article>
+<article class="idea"><small>JUGABILIDAD · EJEMPLO</small><h3>Equipos de competición</h3><p>Crear escuderías con diseños y campeonatos propios.</p></article>
+</div>
+</div>
+</div>
+<p>Normas: respeto, propuestas originales, sin spam, insultos ni información personal. Las futuras publicaciones públicas estarán sujetas a moderación.</p>
+</section>
+
+<section id="studio">
+<div class="eyebrow">About Veltron</div>
+<h2>Más que videojuegos.</h2>
+<p>VELTRON STUDIOS es un proyecto independiente dedicado a crear experiencias originales de entretenimiento interactivo.</p>
+<div class="feature"><h3>Calidad</h3><p>Priorizamos el detalle, la estabilidad y la experiencia del jugador.</p></div>
+<div class="feature"><h3>Innovación</h3><p>Buscamos desarrollar mecánicas propias y nuevas posibilidades de juego.</p></div>
+<div class="feature"><h3>Monetización respetuosa</h3><p>Publicidad voluntaria con recompensas virtuales. Sin anuncios obligatorios previstos durante las carreras.</p></div>
+<div class="feature"><h3>Comunidad</h3><p>Las sugerencias de los jugadores ayudarán a orientar nuestras decisiones.</p></div>
+</section>
+
+<section class="dark">
+<div class="eyebrow">Support / FAQ</div>
+<h2>Preguntas frecuentes</h2>
+<details><summary>¿Cuándo saldrá Limitless Racing?</summary><p>No hay una fecha de lanzamiento confirmada.</p></details>
+<details><summary>¿Será gratuito?</summary><p>El modelo previsto es gratuito con compras opcionales y publicidad recompensada.</p></details>
+<details><summary>¿Funcionará sin internet?</summary><p>El modo individual está previsto para funcionar sin conexión. Los servicios online necesitarán internet.</p></details>
+<details><summary>¿Podré usar un mando?</summary><p>La compatibilidad con mandos externos forma parte del diseño previsto.</p></details>
+<details><summary>¿Puedo sugerir contenido?</summary><p>Sí. El formulario de propuestas está preparado; su publicación pública se habilitará cuando conectemos el servicio de comunidad.</p></details>
+</section>
+
+<section id="privacy">
+<div class="eyebrow">Legal / Privacy</div>
+<h2>Privacidad y transparencia</h2>
+<p>Esta versión informativa no incorpora publicidad, registro de usuarios ni almacenamiento remoto de propuestas. El formulario permite copiar texto al portapapeles del visitante.</p>
+<p>El proveedor de alojamiento puede procesar información técnica necesaria para prestar su servicio.</p>
+<p>Antes de habilitar cuentas, publicaciones públicas, compras o anuncios, se actualizará la política de privacidad para reflejar el tratamiento real de los datos.</p>
+<p>Contacto oficial pendiente de configuración. Las características descritas son objetivos de desarrollo, no funciones disponibles actualmente.</p>
+</section>
+
+<footer>
+<div class="logo">VELTR<span>O</span>N</div>
+<p>Beyond the Limit.</p>
+<div class="actions"><a href="#games">Videojuegos</a><a href="#community">Comunidad</a><a href="#privacy">Privacidad</a><a href="#studio">Estudio</a></div>
+<p>© 2026 VELTRON STUDIOS · Proyecto independiente.</p>
+</footer>
+<button class="top" aria-label="Volver arriba" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<script>
+document.querySelectorAll('nav a').forEach(a=>a.onclick=()=>document.querySelector('nav').classList.remove('open'));
+document.getElementById('search').addEventListener('input',e=>{
+const q=e.target.value.toLowerCase();
+document.querySelectorAll('.idea').forEach(i=>i.hidden=!i.textContent.toLowerCase().includes(q));
+});
+document.getElementById('ideaForm').addEventListener('submit',async e=>{
+e.preventDefault();
+const text=['author','category','ideaTitle','description'].map(id=>document.getElementById(id).value.trim()).join('\n');
+try{
+await navigator.clipboard.writeText(text);
+document.getElementById('message').textContent='Propuesta copiada. Todavía no se ha publicado.';
+}catch{
+document.getElementById('message').textContent='No se pudo copiar. Conserva el texto de tu propuesta.';
+}
+});
+</script>
+</body>
+</html>
+
