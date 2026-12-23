@@ -2,45 +2,45 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta name="google-site-verification" content="6k9i7676jjlGDaeIOUCtOUvAmNdFWez1LgenU8x-wLU" />
+<meta name="google-site-verification" content="6k9i7676jjlGDaeIOUCtOUvAmNdFWez1LgenU8x-wLU" />
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#080a0e">
-<meta name="description" content="VELTRON STUDIOS. Desarrollo independiente de videojuegos, simulación y competición.">
-<title>VELTRON STUDIOS — Beyond the Limit</title>
+<meta name="description" content="VELTRON STUDIOS, estudio independiente de videojuegos. Descubre Limitless Racing, nuestros proyectos, tecnología y comunidad.">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="VELTRON STUDIOS — Beyond the Limit">
+<meta property="og:description" content="Velocidad, ingeniería, innovación y videojuegos.">
+<meta property="og:type" content="website">
+<title>VELTRON STUDIOS — Sitio oficial</title>
 <style>
-:root{--bg:#080a0e;--panel:#12161e;--red:#ff304d;--muted:#9ca6b5;--line:#252c37}
+:root{--bg:#080a0e;--panel:#141923;--red:#ff304d;--muted:#a0aab9;--line:#292f3b}
 *{box-sizing:border-box;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:#f5f7fa;font-family:Arial,sans-serif}
-::selection{background:var(--red);color:white}
 a{color:inherit;text-decoration:none}
-button,input,select,textarea{font:inherit}
-button,a{ -webkit-tap-highlight-color:transparent}
-header{position:sticky;top:0;z-index:100;background:#080a0eee;backdrop-filter:blur(18px);border-bottom:1px solid var(--line);padding:18px 6%;display:flex;justify-content:space-between;align-items:center;gap:20px}
-.logo{font-size:25px;font-weight:1000;font-style:italic;letter-spacing:5px}
+button,input,textarea,select{font:inherit}
+header{position:sticky;top:0;z-index:100;background:#080a0ef2;backdrop-filter:blur(18px);border-bottom:1px solid var(--line);padding:20px 6%;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:25px;font-weight:900;font-style:italic;letter-spacing:5px}
 .logo span{color:var(--red)}
 nav{display:flex;gap:22px;font-size:13px}
 nav a:hover{color:var(--red)}
 .menu{display:none}
-section{padding:85px 7%;scroll-margin-top:80px}
-.hero{min-height:85vh;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden;background:radial-gradient(ellipse at 85% 35%,#4d1020,transparent 55%),linear-gradient(135deg,#080a0e,#141924)}
-.hero:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 80px,#ffffff04 81px 82px);pointer-events:none}
-.hero>*{position:relative}
+section{padding:80px 7%;scroll-margin-top:80px}
+.hero{min-height:85vh;display:flex;flex-direction:column;justify-content:center;background:radial-gradient(ellipse at 85% 35%,#581023,transparent 60%),linear-gradient(135deg,#080a0e,#141924);overflow:hidden}
 .eyebrow{color:var(--red);font-size:11px;letter-spacing:4px;font-weight:bold;text-transform:uppercase}
 h1{font-size:clamp(58px,12vw,150px);line-height:.88;letter-spacing:-.065em;font-style:italic;margin:30px 0}
 h1 span{color:transparent;-webkit-text-stroke:1px #b3bdcb}
 h2{font-size:clamp(32px,5vw,62px);letter-spacing:-2px;margin:15px 0}
 h3{font-size:21px}
 p{color:var(--muted);line-height:1.8;max-width:850px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:16px 24px;background:var(--red);border:0;color:white;font-weight:bold;border-radius:5px;cursor:pointer;transition:.25s}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:16px 24px;background:var(--red);border:0;color:white;font-weight:bold;border-radius:5px;cursor:pointer;transition:.25s}
 .btn:hover{filter:brightness(1.2);transform:translateY(-2px)}
-.btn.alt{background:transparent;border:1px solid #626b78}
+.alt{background:transparent;border:1px solid #626b78}
 .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:32px}
 .card{padding:28px;background:linear-gradient(145deg,#181e28,#10131a);border:1px solid var(--line);border-radius:12px;transition:.3s}
 .card:hover{border-color:#ff304d80;transform:translateY(-4px)}
 .num{font-size:40px;font-weight:900;color:var(--red)}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line);background:#0d1016;padding:25px 7%;gap:20px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line);background:#0d1016;padding:30px 7%;gap:20px}
 .stat strong{font-size:clamp(25px,4vw,45px);display:block}
 .stat small{color:var(--muted)}
 .status{display:inline-flex;align-items:center;gap:9px;color:#f0bf65;border:1px solid #73592d;padding:9px 14px;border-radius:30px;font-size:12px}
@@ -48,10 +48,8 @@ p{color:var(--muted);line-height:1.8;max-width:850px}
 @keyframes pulse{50%{opacity:.3}}
 .dark{background:#0d1118}
 .feature{border-left:3px solid var(--red);padding-left:20px;margin:25px 0}
-.feature h3{margin-bottom:5px}
-.feature p{margin-top:0}
-.car{position:relative;overflow:hidden;min-height:250px}
-.car:after{content:attr(data-mark);position:absolute;right:0;bottom:-20px;font-size:100px;font-weight:900;color:#ffffff06;pointer-events:none}
+.car{position:relative;overflow:hidden;min-height:230px}
+.car:after{content:attr(data-mark);position:absolute;right:0;bottom:-20px;font-size:120px;font-weight:900;color:#ffffff06;pointer-events:none}
 .price{font-size:24px;font-weight:bold}
 .label{color:var(--red);font-size:11px;letter-spacing:2px}
 .roadmap{border-left:1px solid #434b58;margin:35px 0 0 10px;padding-left:30px}
@@ -64,11 +62,8 @@ textarea{min-height:140px;resize:vertical}
 label{font-size:13px;color:#c6cdd7}
 .notice{background:#292217;border:1px solid #65512d;padding:16px;border-radius:8px;color:#e6c58a;font-size:13px;line-height:1.6}
 .idea{padding:20px;border:1px solid var(--line);border-radius:9px;margin:12px 0;background:#10151d}
-.idea h3{margin:10px 0}
 .idea p{overflow-wrap:anywhere}
 .idea small{color:var(--muted)}
-.toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
-.toolbar>*{flex:1}
 details{border-bottom:1px solid var(--line);padding:20px 0}
 summary{cursor:pointer;font-weight:bold}
 footer{padding:45px 7%;border-top:1px solid var(--line);background:#05070a}
@@ -85,29 +80,27 @@ footer a{color:var(--muted);font-size:13px}
 <nav>
 <a href="#games">Videojuegos</a>
 <a href="#technology">Tecnología</a>
+<a href="#vehicles">Vehículos</a>
 <a href="#roadmap">Desarrollo</a>
 <a href="#community">Comunidad</a>
 <a href="#studio">Estudio</a>
 </nav>
 </header>
-
 <section class="hero">
 <div class="eyebrow">Independent Game Development Studio</div>
 <h1>BEYOND<br><span>THE LIMIT.</span></h1>
-<p>Velocidad. Ingeniería. Competición. Una nueva visión del entretenimiento interactivo, construida alrededor de la libertad y la pasión por los videojuegos.</p>
+<p>Velocidad. Ingeniería. Competición. Una nueva visión del entretenimiento interactivo. Creamos proyectos donde cada detalle importa y la innovación no tiene límites.</p>
 <div class="actions">
 <a class="btn" href="#games">DESCUBRIR PROYECTOS →</a>
-<a class="btn alt" href="#community">UNIRSE A LA COMUNIDAD</a>
+<a class="btn alt" href="#community">COMUNIDAD</a>
 </div>
 </section>
-
 <div class="stats">
 <div class="stat"><strong>40+</strong><small>Vehículos previstos</small></div>
 <div class="stat"><strong>8</strong><small>Circuitos previstos</small></div>
 <div class="stat"><strong>120</strong><small>FPS objetivo máximo</small></div>
 <div class="stat"><strong>0</strong><small>Anuncios obligatorios previstos</small></div>
 </div>
-
 <section id="games">
 <div class="eyebrow">Proyecto principal / 01</div>
 <h2>LIMITLESS RACING</h2>
@@ -115,30 +108,32 @@ footer a{color:var(--muted);font-size:13px}
 <p>Un simulador de carreras para Android que busca combinar competición profesional, vehículos originales, estrategia, personalización y simulación mecánica avanzada.</p>
 <div class="grid">
 <div class="card"><div class="num">01</div><h3>Singleplayer</h3><p>Campeonatos, contrarreloj, entrenamiento y rivales controlados por inteligencia artificial.</p></div>
-<div class="card"><div class="num">02</div><h3>Multiplayer</h3><p>Competición online, salas privadas, emparejamiento por habilidad, equipos y temporadas.</p></div>
-<div class="card"><div class="num">03</div><h3>Academia</h3><p>Tutoriales interactivos, licencias de conducción, frenadas, curvas y estrategia de carrera.</p></div>
+<div class="card"><div class="num">02</div><h3>Multiplayer</h3><p>Competición online, salas privadas, emparejamiento por nivel y habilidad, equipos y temporadas.</p></div>
+<div class="card"><div class="num">03</div><h3>Academia</h3><p>Tutoriales interactivos, licencias de conducción, frenadas, curvas y estrategia.</p></div>
 <div class="card"><div class="num">04</div><h3>Clasificatorias</h3><p>Divisiones competitivas, copas, récords, niveles, experiencia y clasificación de riqueza virtual.</p></div>
-<div class="card"><div class="num">05</div><h3>Ingeniería</h3><p>Taller, banco de potencia, ajustes de suspensión, relaciones de transmisión y modificaciones.</p></div>
+<div class="card"><div class="num">05</div><h3>Ingeniería</h3><p>Taller, banco de potencia, ajustes de suspensión, transmisión, piezas y modificaciones.</p></div>
 <div class="card"><div class="num">06</div><h3>Identidad</h3><p>Personajes, cascos, uniformes, garajes, pinturas y diseños personalizados.</p></div>
 </div>
 </section>
-
 <section class="dark" id="technology">
 <div class="eyebrow">Engineering / Simulation</div>
 <h2>Cada detalle importa.</h2>
+<p>Tecnologías y sistemas previstos para nuestros proyectos de simulación.</p>
 <div class="grid">
 <div class="card"><h3>Físicas avanzadas</h3><p>Transferencia de peso, suspensión independiente, aerodinámica, fuerzas G y comportamiento de cada rueda.</p></div>
 <div class="card"><h3>Daños dinámicos</h3><p>Deformación de carrocería, piezas desprendibles, daños mecánicos y pérdida de rendimiento.</p></div>
 <div class="card"><h3>Neumáticos</h3><p>Temperatura, presión, desgaste, pinchazos, compuestos secos y neumáticos de lluvia.</p></div>
 <div class="card"><h3>Frenos y motor</h3><p>Temperatura, refrigeración, desgaste, limitador de RPM y pérdida de eficacia por sobrecalentamiento.</p></div>
-<div class="card"><h3>Clima dinámico</h3><p>Lluvia, niebla, charcos, aquaplaning, cambios de temperatura y ciclo día y noche.</p></div>
-<div class="card"><h3>Boxes profesionales</h3><p>Mecánicos animados, cambio de neumáticos, reparaciones, limitador y estrategia de paradas.</p></div>
+<div class="card"><h3>Clima dinámico</h3><p>Lluvia, niebla, charcos, aquaplaning, temperatura y ciclo día y noche.</p></div>
+<div class="card"><h3>Boxes profesionales</h3><p>Mecánicos animados, cambio de neumáticos, reparaciones y estrategia de paradas.</p></div>
 <div class="card"><h3>Audio inmersivo</h3><p>Motores diferenciados, viento, transmisión, turbo, impactos y comunicaciones por radio.</p></div>
 <div class="card"><h3>Controles</h3><p>Volante táctil giratorio, flechas, inclinación del teléfono, mando Bluetooth y botones configurables.</p></div>
-<div class="card"><h3>Gráficos escalables</h3><p>Resolución dinámica, sombras, reflejos, calidad de texturas y límites de FPS configurables.</p></div>
+<div class="card"><h3>Gráficos escalables</h3><p>Resolución dinámica, sombras, reflejos, texturas y límites de FPS configurables.</p></div>
+<div class="card"><h3>Transmisión</h3><p>Cambios manuales y automáticos, indicadores luminosos de revoluciones y relaciones de marcha.</p></div>
+<div class="card"><h3>Cámaras</h3><p>Primera persona, cabina, tercera persona, cámaras cinematográficas y vibración por velocidad.</p></div>
+<div class="card"><h3>Economía</h3><p>Premios, reparaciones, compra de vehículos, piezas y recompensas por competición.</p></div>
 </div>
 </section>
-
 <section id="vehicles">
 <div class="eyebrow">Automotive Collection</div>
 <h2>Ingeniería sin límites.</h2>
@@ -151,10 +146,9 @@ footer a{color:var(--muted);font-size:13px}
 <div class="card car" data-mark="P"><div class="label">PAVANNI / EXCLUSIVO</div><h3>Aureon V12</h3><div class="price">3,99 USD</div><p>Precio provisional. Ingeniería artesanal.</p></div>
 <div class="card car" data-mark="X"><div class="label">XENLONG / EXCLUSIVO</div><h3>X500</h3><div class="price">6,99 USD</div><p>Precio provisional. Hiperdeportivo eléctrico.</p></div>
 </div>
-<p>No hay vehículos a la venta actualmente. Los precios son propuestas de desarrollo.</p>
+<p>Los vehículos todavía no están disponibles para compra. Los precios son propuestas de desarrollo.</p>
 </section>
-
-<section class="dark">
+<section class="dark" id="circuits">
 <div class="eyebrow">World Circuits</div>
 <h2>El mundo es tu circuito.</h2>
 <div class="grid">
@@ -168,12 +162,11 @@ footer a{color:var(--muted);font-size:13px}
 <div class="card"><h3>Imperial Circuit</h3><p>Competición Fórmula · 5,4 km</p></div>
 </div>
 </section>
-
 <section id="roadmap">
 <div class="eyebrow">Development Roadmap</div>
 <h2>Construyendo el futuro.</h2>
 <div class="roadmap">
-<div class="step"><h3>01 — Diseño conceptual</h3><p>Definición de mecánicas, identidad, vehículos y experiencia del jugador.</p></div>
+<div class="step"><h3>01 — Diseño conceptual</h3><p>Definición de mecánicas, identidad, vehículos y experiencia.</p></div>
 <div class="step"><h3>02 — Prototipo 3D</h3><p>Motor gráfico, conducción, cámaras, físicas y controles.</p></div>
 <div class="step"><h3>03 — Producción</h3><p>Modelos, circuitos, animaciones, sonidos, taller y progresión.</p></div>
 <div class="step"><h3>04 — Servicios online</h3><p>Multijugador, servidores, perfiles, seguridad y clasificaciones.</p></div>
@@ -181,7 +174,6 @@ footer a{color:var(--muted);font-size:13px}
 <div class="step"><h3>06 — Lanzamiento</h3><p>Publicación cuando el producto esté preparado.</p></div>
 </div>
 </section>
-
 <section class="dark" id="community">
 <div class="eyebrow">Veltron Community / Ideas Lab</div>
 <h2>Tu idea. Nuestro futuro.</h2>
@@ -191,15 +183,13 @@ footer a{color:var(--muted);font-size:13px}
 <h3>Enviar una propuesta</h3>
 <div class="notice">El servicio público de propuestas todavía no está conectado. Puedes preparar y copiar tu idea.</div>
 <form id="ideaForm">
-<label>Nombre público o apodo</label>
+<label for="author">Nombre público o apodo</label>
 <input id="author" maxlength="30" required placeholder="Tu apodo">
-<label>Categoría</label>
-<select id="category">
-<option>Vehículos</option><option>Circuitos</option><option>Jugabilidad</option><option>Multijugador</option><option>Gráficos</option><option>Sonido</option><option>Otros</option>
-</select>
-<label>Título de la propuesta</label>
+<label for="category">Categoría</label>
+<select id="category"><option>Vehículos</option><option>Circuitos</option><option>Jugabilidad</option><option>Multijugador</option><option>Gráficos</option><option>Sonido</option><option>Otros</option></select>
+<label for="ideaTitle">Título de la propuesta</label>
 <input id="ideaTitle" maxlength="80" required placeholder="Nombre de tu idea">
-<label>Descripción</label>
+<label for="description">Descripción</label>
 <textarea id="description" maxlength="1500" required placeholder="Explica tu propuesta. No incluyas datos personales."></textarea>
 <button class="btn" type="submit">COPIAR PROPUESTA</button>
 <p id="message" role="status"></p>
@@ -207,7 +197,7 @@ footer a{color:var(--muted);font-size:13px}
 </div>
 <div class="card">
 <h3>Tablón de ideas</h3>
-<div class="toolbar"><input id="search" placeholder="Buscar ideas..." aria-label="Buscar ideas"></div>
+<input id="search" placeholder="Buscar ideas..." aria-label="Buscar ideas">
 <p>Ejemplos de propuestas del estudio. No son publicaciones de usuarios reales.</p>
 <div id="ideas">
 <article class="idea"><small>VEHÍCULOS · EJEMPLO</small><h3>Coches clásicos</h3><p>Incorporar deportivos clásicos con restauración y modificaciones.</p></article>
@@ -218,7 +208,6 @@ footer a{color:var(--muted);font-size:13px}
 </div>
 <p>Normas: respeto, propuestas originales, sin spam, insultos ni información personal. Las futuras publicaciones públicas estarán sujetas a moderación.</p>
 </section>
-
 <section id="studio">
 <div class="eyebrow">About Veltron</div>
 <h2>Más que videojuegos.</h2>
@@ -228,17 +217,15 @@ footer a{color:var(--muted);font-size:13px}
 <div class="feature"><h3>Monetización respetuosa</h3><p>Publicidad voluntaria con recompensas virtuales. Sin anuncios obligatorios previstos durante las carreras.</p></div>
 <div class="feature"><h3>Comunidad</h3><p>Las sugerencias de los jugadores ayudarán a orientar nuestras decisiones.</p></div>
 </section>
-
-<section class="dark">
+<section class="dark" id="faq">
 <div class="eyebrow">Support / FAQ</div>
 <h2>Preguntas frecuentes</h2>
 <details><summary>¿Cuándo saldrá Limitless Racing?</summary><p>No hay una fecha de lanzamiento confirmada.</p></details>
 <details><summary>¿Será gratuito?</summary><p>El modelo previsto es gratuito con compras opcionales y publicidad recompensada.</p></details>
 <details><summary>¿Funcionará sin internet?</summary><p>El modo individual está previsto para funcionar sin conexión. Los servicios online necesitarán internet.</p></details>
 <details><summary>¿Podré usar un mando?</summary><p>La compatibilidad con mandos externos forma parte del diseño previsto.</p></details>
-<details><summary>¿Puedo sugerir contenido?</summary><p>Sí. El formulario de propuestas está preparado; su publicación pública se habilitará cuando conectemos el servicio de comunidad.</p></details>
+<details><summary>¿Puedo sugerir contenido?</summary><p>El formulario está preparado. La publicación pública se habilitará cuando conectemos el servicio de comunidad.</p></details>
 </section>
-
 <section id="privacy">
 <div class="eyebrow">Legal / Privacy</div>
 <h2>Privacidad y transparencia</h2>
@@ -247,7 +234,6 @@ footer a{color:var(--muted);font-size:13px}
 <p>Antes de habilitar cuentas, publicaciones públicas, compras o anuncios, se actualizará la política de privacidad para reflejar el tratamiento real de los datos.</p>
 <p>Contacto oficial pendiente de configuración. Las características descritas son objetivos de desarrollo, no funciones disponibles actualmente.</p>
 </section>
-
 <footer>
 <div class="logo">VELTR<span>O</span>N</div>
 <p>Beyond the Limit.</p>
@@ -274,4 +260,3 @@ document.getElementById('message').textContent='No se pudo copiar. Conserva el t
 </script>
 </body>
 </html>
-
