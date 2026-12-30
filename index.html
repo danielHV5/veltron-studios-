@@ -22,8 +22,8 @@
    :root{--bg:#090b10;--line:#252b36;--muted:#a8b1c0;--red:#ff3154}body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}header{padding:12px 4%;backdrop-filter:blur(18px)}nav a:hover{color:var(--red)}.logo{font-weight:950;letter-spacing:2px}.hero{position:relative;min-height: min(780px,88svh);padding:100px 7%;isolation:isolate;background:#11151d}.heroArt{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#080b11 3%,#080b11e8 28%,#080b1150 75%),linear-gradient(0deg,#090b10,transparent 35%),url('portada-limitless.webp') center right/cover no-repeat}.heroContent{max-width:850px}.hero h1{font-size:clamp(62px,10vw,142px);font-weight:950;letter-spacing:-.075em}.hero p{max-width:490px;font-size:clamp(17px,2vw,21px);color:#d4dae4}.heroMeta{display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:11px;letter-spacing:1.5px;color:#c1c9d6;margin-top:36px}.heroMeta i{width:4px;height:4px;background:var(--red);border-radius:50%}.heroIndex{position:absolute;bottom:24px;right:7%;font-size:11px;letter-spacing:3px;color:#aab4c4}.liveDot{display:inline-block;width:8px;height:8px;background:#ff3154;border-radius:50%;box-shadow:0 0 15px #ff3154;margin-right:8px}.btn{border-radius:5px;min-height:48px;letter-spacing:.6px;font-size:13px;transition:background .2s,transform .2s}.btn:hover{transform:translateY(-2px);filter:brightness(1.15)}.stats{background:#10141c;gap:0}.stats>div{padding:14px 20px;border-left:1px solid var(--line)}.stats strong{font-size:clamp(32px,5vw,58px);font-weight:850;letter-spacing:-2px}.stats small{font-size:12px}.tag{letter-spacing:2.5px}section:not(.hero){padding-block:clamp(65px,9vw,120px)}h2{font-weight:850;line-height:1.05;margin:16px 0 28px}h3{font-weight:750}.card{border-radius:9px;background:linear-gradient(145deg,#171d28,#10141b);box-shadow:0 8px 30px #0002}.gold{background:linear-gradient(145deg,#30271b,#14151a)}.releaseWrap{display:grid;grid-template-columns:1.25fr 1fr;align-items:stretch;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#121720}.releaseWrap>img{width:100%!important;height:100%!important;object-fit:cover;border-radius:0!important}.release{border:0;box-shadow:none;border-radius:0;padding:clamp(22px,4vw,48px)}.release:hover{transform:none}.release h3{font-size:clamp(28px,4vw,46px);line-height:1.05}.releaseNote{border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:11px}.carVisual{height:100px;position:relative;color:#8393a8;background:repeating-linear-gradient(0deg,transparent 0 19px,#ffffff08 20px),repeating-linear-gradient(90deg,transparent 0 19px,#ffffff08 20px);overflow:hidden}.carVisual span{position:absolute;top:4px;left:6px;font-size:12px;letter-spacing:2px}.carVisual svg{width:100%;height:100%;padding:12px}.gold .carVisual{color:#d5b46d}.specs{display:flex;gap:16px;justify-content:space-between;font-size:12px}.specs b{font-size:22px;color:#fff;display:block}.meter{height:3px;background:#303744;margin:15px 0}.meter i{display:block;height:100%;background:var(--red)}.favorite{border:1px solid var(--line);background:transparent;color:#c9d1dd;padding:9px;width:100%;border-radius:5px;font-size:12px}.favorite[aria-pressed=true],#favOnly[aria-pressed=true]{color:#ff6681;border-color:#ff3154}.garageTools{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:20px}.garageTools label{flex:1;min-width:180px;font-size:12px;color:var(--muted)}.garageTools select{margin:5px 0 0}.trackIndex{font-size:11px;letter-spacing:2px;color:var(--red);border-bottom:1px solid var(--line);padding-bottom:16px}.trackIndex:before{content:'◈';margin-right:8px}.step{padding:18px 25px;background:#ffffff03;margin-bottom:8px}.mainAd{max-width:1100px}.ad{border-style:solid;min-height:100px}.top{bottom:20px}.skip{position:absolute;left:10px;top:-100px;z-index:100;background:white;color:black;padding:12px}.skip:focus{top:8px}@media(max-width:750px){.hero{min-height:690px;align-items:flex-start;justify-content:flex-end;padding-bottom:90px}.heroArt{background:linear-gradient(0deg,#080b11 12%,#080b11e8 40%,#080b1110 90%),url('portada-limitless.webp') center top/auto 65% no-repeat}.hero h1{font-size:clamp(57px,13vw,90px)}.releaseWrap{grid-template-columns:1fr}.releaseWrap>img{height:auto!important;aspect-ratio:16/9}.stats>div{padding:12px}.heroIndex{bottom:20px}.hero .actions .btn{flex:1}.garageTools{gap:8px}}
   </style>
  <style>[data-panel][hidden]{display:none!important}[data-panel].fallback-open{display:block!important;position:fixed;z-index:10000;box-sizing:border-box}.drawer.fallback-open{inset:0 0 0 auto;height:100vh;height:100dvh;overflow:auto;animation:slide .25s ease}#prompt.fallback-open{inset:auto 16px 20px auto}</style>
-</head>
- <body>
+<style>aside.drawer[data-panel]{display:none!important}aside.drawer[data-panel]:target{display:block!important;position:fixed;z-index:2147483000;inset:0 0 0 auto;height:100vh;height:100dvh;overflow:auto;animation:slide .25s ease}header .tools{position:relative;z-index:2}header .tools a{touch-action:manipulation}#panel-close{position:fixed;top:0;left:0;width:0;height:0}</style></head>
+ <body><span id="panel-close" aria-hidden="true"></span>
   <a class="skip" href="#alpha">
    Saltar al contenido
   </a>
@@ -61,15 +61,15 @@
     </a>
    </nav>
    <div class="tools">
-    <button aria-label="Notificaciones" class="icon" data-panel-target="notifications" type="button">
+    <a aria-label="Notificaciones" class="icon" href="#notifications">
      🔔
-    </button>
-    <button aria-label="Apoyar al creador" class="icon" data-panel-target="supportDrawer" type="button">
+    </a>
+    <a aria-label="Apoyar al creador" class="icon" href="#supportDrawer">
      ♡
-    </button>
-    <button aria-label="Menú" class="icon" data-panel-target="menuDrawer" type="button">
+    </a>
+    <a aria-label="Menú" class="icon" href="#menuDrawer">
      ☰
-    </button>
+    </a>
    </div>
   </header>
   <section class="hero">
@@ -415,18 +415,4 @@
        </path>
        <path d="M65 40 94 23 148 23 174 40Z" fill="currentColor" opacity=".15">
        </path>
-       <circle cx="58" cy="69" fill="#10141b" r="13" stroke="currentColor">
-       </circle>
-       <circle cx="188" cy="69" fill="#10141b" r="13" stroke="currentColor">
-       </circle>
-      </svg>
-     </div>
-     <div class="tag">
-      ALPHA V20
-     </div>
-     <h3>
-      Veltron Spark
-     </h3>
-     <div>
-      <div class="specs">
-       <
+       <circle cx="58" cy="69
